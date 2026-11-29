@@ -73,72 +73,72 @@
     "Ridge|current": {
       "MAE": 15.12023818074219,
       "RMSE": 19.904923637636212,
-      "mean_signed_error": -0.8099101586521102,
+      "mean_signed_error": -0.8099101586521115,
       "overestimation_rate_%": 41.81818181818181,
       "mean_overestimation": 17.110174809020748,
-      "mean_underestimation": 13.689971229166979,
-      "max_overestimation": 48.379629645588494,
-      "NASA_score": 27596.721744459704,
-      "fit_seconds": 0.15447020530700684
+      "mean_underestimation": 13.68997122916698,
+      "max_overestimation": 48.37962964558852,
+      "NASA_score": 27596.721744459708,
+      "fit_seconds": 0.019318103790283203
     },
     "RandomForest|current": {
       "MAE": 12.286588163743781,
       "RMSE": 16.84687816780476,
-      "mean_signed_error": -0.15728344361537586,
+      "mean_signed_error": -0.1572834436153762,
       "overestimation_rate_%": 39.631449631449634,
-      "mean_overestimation": 15.302625607849537,
+      "mean_overestimation": 15.302625607849535,
       "mean_underestimation": 10.30658474602193,
       "max_overestimation": 67.36513584319448,
-      "NASA_score": 30575.876638942464,
-      "fit_seconds": 5.7560601234436035
+      "NASA_score": 30575.876638942456,
+      "fit_seconds": 2.855034112930298
     },
     "Ridge|rolling": {
-      "MAE": 14.709128287665655,
-      "RMSE": 19.455877484924336,
-      "mean_signed_error": -1.033295093082634,
+      "MAE": 14.709128287665653,
+      "RMSE": 19.455877484924322,
+      "mean_signed_error": -1.033295093082616,
       "overestimation_rate_%": 41.52334152334152,
-      "mean_overestimation": 16.46764529643577,
-      "mean_underestimation": 13.460433436900324,
-      "max_overestimation": 48.11723614420177,
-      "NASA_score": 25292.479999492854,
-      "fit_seconds": 0.019715309143066406
+      "mean_overestimation": 16.467645296435784,
+      "mean_underestimation": 13.460433436900306,
+      "max_overestimation": 48.11723614420174,
+      "NASA_score": 25292.479999492825,
+      "fit_seconds": 0.03320503234863281
     },
     "RandomForest|rolling": {
       "MAE": 11.48691164815618,
       "RMSE": 16.282544298755486,
-      "mean_signed_error": -0.34850371137474406,
+      "mean_signed_error": -0.34850371137474395,
       "overestimation_rate_%": 37.518427518427515,
       "mean_overestimation": 14.843916274623592,
       "mean_underestimation": 9.471124756840517,
       "max_overestimation": 65.06822836599676,
-      "NASA_score": 30656.613428505123,
-      "fit_seconds": 19.57704472541809
+      "NASA_score": 30656.61342850513,
+      "fit_seconds": 9.936715126037598
     }
   },
   "cv": {
     "Ridge|current": {
-      "MAE_mean": 16.324114653541674,
-      "MAE_std": 1.4104608406131505,
+      "MAE_mean": 16.324114653541677,
+      "MAE_std": 1.4104608406131518,
       "RMSE_mean": 20.9636108602766,
       "RMSE_std": 1.4600170058693027
     },
     "RandomForest|current": {
       "MAE_mean": 13.5598030982978,
-      "MAE_std": 0.7744584962256956,
+      "MAE_std": 0.7744584962256953,
       "RMSE_mean": 18.598778304968086,
-      "RMSE_std": 0.6225248587224731
+      "RMSE_std": 0.6225248587224719
     },
     "Ridge|rolling": {
       "MAE_mean": 16.013834325569654,
-      "MAE_std": 1.3919609985052734,
+      "MAE_std": 1.3919609985052765,
       "RMSE_mean": 20.664013496876514,
-      "RMSE_std": 1.4567380251934194
+      "RMSE_std": 1.4567380251934214
     },
     "RandomForest|rolling": {
       "MAE_mean": 13.204227439065932,
       "MAE_std": 0.7992930627712888,
       "RMSE_mean": 18.40649657816062,
-      "RMSE_std": 0.5114469129796025
+      "RMSE_std": 0.5114469129796032
     }
   },
   "selected": "RandomForest|rolling",
@@ -147,9 +147,9 @@
     "vs_official_RUL": {
       "MAE": 13.463538312580107,
       "RMSE": 18.64971477835743,
-      "mean_signed_error": 2.8838978606936787,
+      "mean_signed_error": 2.883897860693681,
       "overestimation_rate_%": 59.0,
-      "mean_overestimation": 13.853759468876092,
+      "mean_overestimation": 13.853759468876094,
       "mean_underestimation": 12.90200055108101,
       "max_overestimation": 58.34881023143524,
       "NASA_score": 989.9955735995557
@@ -157,10 +157,10 @@
     "vs_capped_RUL": {
       "MAE": 12.393538312580109,
       "RMSE": 17.641193933033026,
-      "mean_signed_error": 3.95389786069368,
+      "mean_signed_error": 3.9538978606936808,
       "overestimation_rate_%": 59.0,
-      "mean_overestimation": 13.853759468876092,
-      "mean_underestimation": 10.292244453520034,
+      "mean_overestimation": 13.853759468876094,
+      "mean_underestimation": 10.292244453520036,
       "max_overestimation": 58.34881023143524
     },
     "constant_baseline_vs_official": {
@@ -172,44 +172,44 @@
       "mean_underestimation": 24.590713974116614,
       "max_overestimation": 79.82928602588338
     },
-    "inference_ms_per_engine": 0.45449256896972656
+    "inference_ms_per_engine": 0.5476212501525879
   },
   "test_all_candidates": {
     "Ridge|current": {
-      "MAE": 17.442300946295767,
+      "MAE": 17.44230094629576,
       "RMSE": 21.698065533204016,
-      "mean_signed_error": 3.63802123782014,
+      "mean_signed_error": 3.6380212378201344,
       "overestimation_rate_%": 57.99999999999999,
-      "mean_overestimation": 18.172691538030953,
+      "mean_overestimation": 18.172691538030943,
       "mean_underestimation": 16.43366631961384,
-      "max_overestimation": 60.30258769797011
+      "max_overestimation": 60.3025876979701
     },
     "RandomForest|current": {
-      "MAE": 13.278292125482924,
+      "MAE": 13.278292125482926,
       "RMSE": 18.185558244566273,
-      "mean_signed_error": 2.876669732603316,
+      "mean_signed_error": 2.8766697326033177,
       "overestimation_rate_%": 59.0,
-      "mean_overestimation": 13.690645642445967,
-      "mean_underestimation": 12.684905357170253,
+      "mean_overestimation": 13.69064564244597,
+      "mean_underestimation": 12.684905357170248,
       "max_overestimation": 49.82361744176879
     },
     "Ridge|rolling": {
-      "MAE": 17.615989569740933,
-      "RMSE": 21.88431431422612,
-      "mean_signed_error": 4.225109401867318,
+      "MAE": 17.61598956974093,
+      "RMSE": 21.88431431422613,
+      "mean_signed_error": 4.225109401867329,
       "overestimation_rate_%": 57.99999999999999,
-      "mean_overestimation": 18.82853359621401,
-      "mean_underestimation": 15.941524009373351,
-      "max_overestimation": 58.454183938446405
+      "mean_overestimation": 18.828533596214015,
+      "mean_underestimation": 15.941524009373333,
+      "max_overestimation": 58.454183938446334
     },
     "RandomForest|rolling": {
       "MAE": 13.463538312580107,
       "RMSE": 18.64971477835743,
-      "mean_signed_error": 2.883897860693681,
+      "mean_signed_error": 2.8838978606936796,
       "overestimation_rate_%": 59.0,
-      "mean_overestimation": 13.853759468876092,
+      "mean_overestimation": 13.853759468876094,
       "mean_underestimation": 12.90200055108101,
-      "max_overestimation": 58.34881023143525
+      "max_overestimation": 58.34881023143524
     }
   },
   "alert_threshold_30": {
