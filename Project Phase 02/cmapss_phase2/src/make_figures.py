@@ -76,4 +76,48 @@ box(.1, .2, 4.3, .85, "Versioned artefacts:\ncode, model v0.1.0, results, releas
 box(4.7, .2, 5.2, .85, "Human review record:\nstatus, reason, reviewer (no automatic action)", O)
 ax.set_title("Phase 2 development flow with governance gates", fontsize=11)
 plt.savefig(out + "fig6_workflow.png", dpi=200, bbox_inches="tight"); plt.close()
+# Fig 7: confusion matrix for the RUL alert threshold
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+
+threshold = 30
+actual = y <= threshold
+predicted = p <= threshold
+cm = confusion_matrix(actual, predicted, labels=[True, False])
+tp, fn, fp, tn = cm.ravel()
+
+fig, ax = plt.subplots(figsize=(9, 7))
+ax.set_xlim(0, 2)
+ax.set_ylim(0, 2)
+ax.axis('off')
+fig.suptitle(f'Confusion Matrix - RUL ≤ {threshold} cycles', fontsize=18, fontweight='bold', y=.97)
+ax.set_title(f'{len(y)} test engines | Random Forest\n\nPredicted condition', fontsize=12, pad=35)
+for x, label in [(0.5, 'Alert'), (1.5, 'No alert')]:
+    ax.text(x, 2.03, label, ha='center', va='bottom', fontsize=12)
+for row, label in [(1.5, 'Actual\nRUL ≤ 30'), (.5, 'Actual\nRUL > 30')]:
+    ax.text(-.08, row, label, ha='right', va='center', fontsize=12)
+for x, yy, count, label, color, bg in [
+    (0, 1, tp, 'True Positive', '#159447', '#e2f2e7'),
+    (1, 1, fn, 'False Negative', '#dc2626', '#fbe5e5'),
+    (0, 0, fp, 'False Positive', '#d97706', '#faeddf'),
+    (1, 0, tn, 'True Negative', '#159447', '#e2f2e7'),
+]:
+    ax.add_patch(FancyBboxPatch((x+.025, yy+.025), .95, .95,
+        boxstyle='round,pad=0.005,rounding_size=0.045',
+        facecolor=bg, edgecolor=color, linewidth=1.5))
+    ax.text(x+.5, yy+.61, str(count), ha='center', va='center',
+            fontsize=40, fontweight='bold', color=color)
+    ax.text(x+.5, yy+.29, label, ha='center', va='center', fontsize=12)
+
+scores = [accuracy_score(actual, predicted),
+          precision_score(actual, predicted, zero_division=0),
+          recall_score(actual, predicted, zero_division=0),
+          f1_score(actual, predicted, zero_division=0)]
+for x, label, score in zip([.18, .39, .60, .81],
+        ['Accuracy', 'Precision', 'Recall', 'F1-score'], scores):
+    fig.text(x, .12, label, ha='center', fontsize=11)
+    fig.text(x, .075, f'{score:.1%}', ha='center', fontsize=16, fontweight='bold')
+fig.subplots_adjust(left=.24, right=.96, top=.75, bottom=.20)
+plt.savefig(out + 'fig7_confusion_matrix.png', dpi=300, bbox_inches='tight')
+plt.close(fig)
+
 print("ok")
