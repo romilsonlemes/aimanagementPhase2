@@ -1,0 +1,221 @@
+{
+  "seed": 42,
+  "rul_cap": 125,
+  "validation_train": {
+    "rows": 20631,
+    "engines": 100,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "engines_with_cycle_gaps": 0
+  },
+  "validation_test": {
+    "rows": 13096,
+    "engines": 100,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "engines_with_cycle_gaps": 0
+  },
+  "constant_sensors": [
+    "s1",
+    "s5",
+    "s10",
+    "s16",
+    "s18",
+    "s19"
+  ],
+  "rul_stats": {
+    "engine_life_min": 128,
+    "engine_life_max": 362,
+    "engine_life_mean": 206.31,
+    "test_cycles_min": 31,
+    "test_cycles_max": 303
+  },
+  "dropped_sensors": [
+    "s1",
+    "s5",
+    "s6",
+    "s10",
+    "s16",
+    "s18",
+    "s19"
+  ],
+  "kept_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "split": {
+    "train_engines": 80,
+    "val_engines": 20
+  },
+  "validation": {
+    "Constant baseline|-": {
+      "MAE": 36.929802663876686,
+      "RMSE": 41.72082538935907,
+      "mean_signed_error": 0.6566076096901576,
+      "overestimation_rate_%": 42.75184275184275,
+      "mean_overestimation": 43.95881891190146,
+      "mean_underestimation": 31.68066606663931,
+      "max_overestimation": 86.95881891190146,
+      "NASA_score": 1285855.8101210925
+    },
+    "Ridge|current": {
+      "MAE": 15.12023818074219,
+      "RMSE": 19.904923637636212,
+      "mean_signed_error": -0.8099101586521102,
+      "overestimation_rate_%": 41.81818181818181,
+      "mean_overestimation": 17.110174809020748,
+      "mean_underestimation": 13.689971229166979,
+      "max_overestimation": 48.379629645588494,
+      "NASA_score": 27596.721744459704,
+      "fit_seconds": 0.15447020530700684
+    },
+    "RandomForest|current": {
+      "MAE": 12.286588163743781,
+      "RMSE": 16.84687816780476,
+      "mean_signed_error": -0.15728344361537586,
+      "overestimation_rate_%": 39.631449631449634,
+      "mean_overestimation": 15.302625607849537,
+      "mean_underestimation": 10.30658474602193,
+      "max_overestimation": 67.36513584319448,
+      "NASA_score": 30575.876638942464,
+      "fit_seconds": 5.7560601234436035
+    },
+    "Ridge|rolling": {
+      "MAE": 14.709128287665655,
+      "RMSE": 19.455877484924336,
+      "mean_signed_error": -1.033295093082634,
+      "overestimation_rate_%": 41.52334152334152,
+      "mean_overestimation": 16.46764529643577,
+      "mean_underestimation": 13.460433436900324,
+      "max_overestimation": 48.11723614420177,
+      "NASA_score": 25292.479999492854,
+      "fit_seconds": 0.019715309143066406
+    },
+    "RandomForest|rolling": {
+      "MAE": 11.48691164815618,
+      "RMSE": 16.282544298755486,
+      "mean_signed_error": -0.34850371137474406,
+      "overestimation_rate_%": 37.518427518427515,
+      "mean_overestimation": 14.843916274623592,
+      "mean_underestimation": 9.471124756840517,
+      "max_overestimation": 65.06822836599676,
+      "NASA_score": 30656.613428505123,
+      "fit_seconds": 19.57704472541809
+    }
+  },
+  "cv": {
+    "Ridge|current": {
+      "MAE_mean": 16.324114653541674,
+      "MAE_std": 1.4104608406131505,
+      "RMSE_mean": 20.9636108602766,
+      "RMSE_std": 1.4600170058693027
+    },
+    "RandomForest|current": {
+      "MAE_mean": 13.5598030982978,
+      "MAE_std": 0.7744584962256956,
+      "RMSE_mean": 18.598778304968086,
+      "RMSE_std": 0.6225248587224731
+    },
+    "Ridge|rolling": {
+      "MAE_mean": 16.013834325569654,
+      "MAE_std": 1.3919609985052734,
+      "RMSE_mean": 20.664013496876514,
+      "RMSE_std": 1.4567380251934194
+    },
+    "RandomForest|rolling": {
+      "MAE_mean": 13.204227439065932,
+      "MAE_std": 0.7992930627712888,
+      "RMSE_mean": 18.40649657816062,
+      "RMSE_std": 0.5114469129796025
+    }
+  },
+  "selected": "RandomForest|rolling",
+  "test": {
+    "model": "RandomForest|rolling",
+    "vs_official_RUL": {
+      "MAE": 13.463538312580107,
+      "RMSE": 18.64971477835743,
+      "mean_signed_error": 2.8838978606936787,
+      "overestimation_rate_%": 59.0,
+      "mean_overestimation": 13.853759468876092,
+      "mean_underestimation": 12.90200055108101,
+      "max_overestimation": 58.34881023143524,
+      "NASA_score": 989.9955735995557
+    },
+    "vs_capped_RUL": {
+      "MAE": 12.393538312580109,
+      "RMSE": 17.641193933033026,
+      "mean_signed_error": 3.95389786069368,
+      "overestimation_rate_%": 59.0,
+      "mean_overestimation": 13.853759468876092,
+      "mean_underestimation": 10.292244453520034,
+      "max_overestimation": 58.34881023143524
+    },
+    "constant_baseline_vs_official": {
+      "MAE": 35.9,
+      "RMSE": 43.06703554245684,
+      "mean_signed_error": 11.309286025883383,
+      "overestimation_rate_%": 50.0,
+      "mean_overestimation": 47.20928602588339,
+      "mean_underestimation": 24.590713974116614,
+      "max_overestimation": 79.82928602588338
+    },
+    "inference_ms_per_engine": 0.45449256896972656
+  },
+  "test_all_candidates": {
+    "Ridge|current": {
+      "MAE": 17.442300946295767,
+      "RMSE": 21.698065533204016,
+      "mean_signed_error": 3.63802123782014,
+      "overestimation_rate_%": 57.99999999999999,
+      "mean_overestimation": 18.172691538030953,
+      "mean_underestimation": 16.43366631961384,
+      "max_overestimation": 60.30258769797011
+    },
+    "RandomForest|current": {
+      "MAE": 13.278292125482924,
+      "RMSE": 18.185558244566273,
+      "mean_signed_error": 2.876669732603316,
+      "overestimation_rate_%": 59.0,
+      "mean_overestimation": 13.690645642445967,
+      "mean_underestimation": 12.684905357170253,
+      "max_overestimation": 49.82361744176879
+    },
+    "Ridge|rolling": {
+      "MAE": 17.615989569740933,
+      "RMSE": 21.88431431422612,
+      "mean_signed_error": 4.225109401867318,
+      "overestimation_rate_%": 57.99999999999999,
+      "mean_overestimation": 18.82853359621401,
+      "mean_underestimation": 15.941524009373351,
+      "max_overestimation": 58.454183938446405
+    },
+    "RandomForest|rolling": {
+      "MAE": 13.463538312580107,
+      "RMSE": 18.64971477835743,
+      "mean_signed_error": 2.883897860693681,
+      "overestimation_rate_%": 59.0,
+      "mean_overestimation": 13.853759468876092,
+      "mean_underestimation": 12.90200055108101,
+      "max_overestimation": 58.34881023143525
+    }
+  },
+  "alert_threshold_30": {
+    "TP": 17,
+    "FP": 1,
+    "FN": 8,
+    "TN": 74
+  }
+}
